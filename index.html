@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amy | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1a1024;
+            --bg-soft: #241433;
+            --panel: rgba(43, 24, 61, 0.92);
+            --panel-strong: rgba(58, 31, 82, 0.96);
+            --text: #f8efff;
+            --muted: #cdb8dd;
+            --accent: #f59e0b;
+            --accent-2: #fb7185;
+            --line: rgba(248, 239, 255, 0.12);
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(245, 158, 11, 0.16), transparent 24%),
+                radial-gradient(circle at right top, rgba(251, 113, 133, 0.12), transparent 22%),
+                linear-gradient(180deg, #180d22 0%, #241231 100%);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        header {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 36px 20px 12px;
+        }
+
+        .header-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px;
+            background: rgba(17, 10, 24, 0.42);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        .profile {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(245, 158, 11, 0.55);
+            box-shadow: 0 0 24px rgba(251, 113, 133, 0.22);
+        }
+
+        .header-copy h1 {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        .header-copy p {
+            color: var(--muted);
+        }
+
+        section {
+            width: 100%;
+            min-height: calc(100vh - 180px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 40px;
+        }
+
+        .section-content {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(180deg, var(--panel), var(--panel-strong));
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-content h2 {
+            margin-bottom: 16px;
+            font-size: 30px;
+            color: var(--accent);
+        }
+
+        .section-content p,
+        .section-content li {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .auth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .intro-panel {
+            padding-right: 10px;
+        }
+
+        .intro-badge {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.10);
+            border: 1px solid rgba(245, 158, 11, 0.20);
+            color: var(--accent);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .intro-panel h2 {
+            color: var(--text);
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .form-panel {
+            background: rgba(16, 10, 24, 0.34);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            margin: 9px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(248, 239, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #b9a6ca;
+        }
+
+        .button-row,
+        .menu-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.25s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #2d1121;
+        }
+
+        .secondary-btn {
+            background: #5b2c63;
+            color: white;
+        }
+
+        .ghost-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .menu-layout {
+            display: grid;
+            gap: 24px;
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .about-photo {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .about-photo img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 18px;
+            display: block;
+            margin: 0 auto 14px;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .skills-list li {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .project-card {
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line);
+        }
+
+        .project-link-row {
+            margin-top: 14px;
+        }
+
+        .link-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .link-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .linkedin-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #2d1121;
+        }
+
+        .github-btn {
+            background: #5b2c63;
+            color: white;
+        }
+
+        #message {
+            margin-top: 14px;
+            color: #ffd6df;
+        }
+
+        @media (max-width: 820px) {
+            .auth-grid,
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .header-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-card">
+        <img src="amy.jpeg" class="profile" alt="Amy profile photo">
+        <div class="header-copy">
+            <h1>Amy</h1>
+            <p>CSE Student</p>
+        </div>
+    </div>
+</header>
+
+<section id="auth">
+    <div class="section-content">
+        <div class="auth-grid">
+            <div class="intro-panel">
+                <div class="intro-badge">Student Portfolio</div>
+                <h2>Welcome to Amy's portfolio</h2>
+                <p>Sign up or log in to explore the profile, skills, projects, and contact details in a cleaner professional layout.</p>
+            </div>
+
+            <div class="form-panel">
+                <h2>Login / Signup</h2>
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="phone" placeholder="Phone">
+                <input type="password" id="password" placeholder="Password">
+                <div class="button-row">
+                    <button class="primary-btn" onclick="signup()">Sign Up</button>
+                    <button class="secondary-btn" onclick="login()">Login</button>
+                </div>
+                <p id="message"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="hidden">
+    <div class="section-content">
+        <div class="menu-layout">
+            <div class="menu-top">
+                <h2>Welcome</h2>
+                <p>Choose a section to continue exploring Amy's portfolio.</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="primary-btn" onclick="showPage('about')">About Me</button>
+                <button class="secondary-btn" onclick="showPage('skills')">Skills</button>
+                <button class="ghost-btn" onclick="showPage('projects')">Projects</button>
+                <button class="ghost-btn" onclick="showPage('contact')">Contact</button>
+            </div>
+            <div>
+                <button class="ghost-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="hidden">
+    <div class="section-content">
+        <div class="about-layout">
+            <div>
+                <h2>About Me</h2>
+                <p>Hello! I'm Amy, a passionate Computer Science Engineering student with a strong interest in technology and innovation.</p>
+                <p>I am currently developing my skills in HTML, CSS, and basic web technologies, and I'm always eager to explore new tools and concepts in software development.</p>
+                <p>I am particularly interested in creating user-friendly websites and applications that solve real problems.</p>
+            </div>
+            <div class="about-photo">
+                <img src="amy.jpeg" alt="Amy photo">
+                <p>Curious learner, aspiring developer, and future builder of useful digital experiences.</p>
+            </div>
+        </div>
+        <div class="button-row" style="margin-top:20px;">
+            <button class="ghost-btn" onclick="goBack()">Back</button>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="hidden">
+    <div class="section-content">
+        <h2>Skills</h2>
+        <ul class="skills-list">
+            <li>Programming: C, Python, JavaScript</li>
+            <li>Web: HTML, CSS, JavaScript</li>
+            <li>Tools: Git, GitHub, VS Code</li>
+            <li>Database: MySQL (Basics)</li>
+        </ul>
+        <div class="button-row" style="margin-top:20px;">
+            <button class="ghost-btn" onclick="goBack()">Back</button>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="hidden">
+    <div class="section-content">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>A personal website to present skills, profile details, and learning progress.</p>
+                <div class="project-link-row">
+                    <a class="link-btn github-btn" href="https://amyyelsaaa-dev.github.io/mark-calculator/" target="_blank">Link</a>
+                </div>
+            </div>
+         
+            <div class="project-card">
+                <h3>Age Calculator</h3>
+                <p>A basic utility project built to calculate age from a selected date.</p>
+                <div class="project-link-row">
+                    <a class="link-btn linkedin-btn" href="https://amyyelsaaa-dev.github.io/age-calculator/" target="_blank">Link</a>
+                </div>
+            </div>
+       
+        </div>
+        <div class="button-row" style="margin-top:20px;">
+            <button class="ghost-btn" onclick="goBack()">Back</button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="hidden">
+    <div class="section-content">
+        <h2>Contact</h2>
+        <p>Email: amyyelsaaa@gmail.com</p>
+        <p>Phone: +91 6238609902</p>
+        <p>LinkedIn: linkedin.com/in/Amy Elsa</p>
+        <div class="link-buttons">
+            <a class="link-btn linkedin-btn" href="https://www.linkedin.com/in/amy-elsa-04b19a389?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">LinkedIn</a>
+            <a class="link-btn github-btn" href="https://github.com/amyyelsaaa-dev" target="_blank">GitHub</a>
+        </div>
+        <div class="button-row" style="margin-top:20px;">
+            <button class="ghost-btn" onclick="goBack()">Back</button>
+        </div>
+    </div>
+</section>
+
+<script>
+let generatedOTP;
+
+function signup() {
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+
+    if (!email || !phone || !password) {
+        return showMessage("Fill all fields");
+    }
+
+    generatedOTP = Math.floor(100000 + Math.random() * 900000);
+    alert("OTP: " + generatedOTP);
+
+    let entered = prompt("Enter OTP:");
+
+    if (entered == generatedOTP) {
+        localStorage.setItem("user", JSON.stringify({email, phone, password}));
+        showMessage("Signup successful!");
+    } else {
+        showMessage("Wrong OTP");
+    }
+}
+
+function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user && user.email === email && user.password === password) {
+        document.getElementById("auth").classList.add("hidden");
+        document.getElementById("menu").classList.remove("hidden");
+    } else {
+        showMessage("Invalid login");
+    }
+}
+
+function showPage(page) {
+    hideAll();
+    document.getElementById(page).classList.remove("hidden");
+}
+
+function goBack() {
+    hideAll();
+    document.getElementById("menu").classList.remove("hidden");
+}
+
+function hideAll() {
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("about").classList.add("hidden");
+    document.getElementById("skills").classList.add("hidden");
+    document.getElementById("projects").classList.add("hidden");
+    document.getElementById("contact").classList.add("hidden");
+}
+
+function logout() {
+    hideAll();
+    document.getElementById("auth").classList.remove("hidden");
+}
+
+function showMessage(msg) {
+    document.getElementById("message").innerText = msg;
+}
+</script>
+
+</body>
+</html>
